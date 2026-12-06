@@ -24,7 +24,7 @@
 
 > **28 production-grade tutorials** covering stateful workflows, vector memory, web search APIs, Docker deployment, security guardrails, GPU scaling, multi-agent coordination, and more.
 
-## 💎 Tutorial Sponsors
+## 💎 Tutorial Friends
 
 <p align="center"><em>
 Companies that have contributed step-by-step tutorials to this repository.<br>
