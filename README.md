@@ -559,7 +559,6 @@ Special thanks to [Nir Diamant](https://github.com/NirDiamant) for creating and 
 
 This project builds upon the knowledge, practical examples, and engineering insights shared through his work. I genuinely appreciate his contribution to the AI engineering community and his commitment to making practical knowledge accessible to developers.
 
-**Original repository:** [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production)
 ---
 
 ## 🤝 Contributing
