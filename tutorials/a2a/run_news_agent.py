@@ -153,3 +153,59 @@ logger.info(f"A2AStarletteApplication for News Agent created and built.")
 print("News Agent server configuration is ready. ",
       "See comments above on how to create a separate Python script to run it using uvicorn. ",
       f"It should listen on port 9001 as per NEWS_AGENT_BASE_URL ({NEWS_AGENT_BASE_URL}).")
+
+
+# --- Define the EventsInfoAgent and its AgentExecutor ---
+
+# EventsInfoAgent: Provides event information
+class EventsInfoAgent:
+    """A simple agent that provides a static event update."""
+    async def get_current_events(self, query: Optional[str] = None) -> str:
+        logger.info(f"EventsInfoAgent received query: {query}")
+        return "Current Event: The annual 'Innovate AI' conference is happening this week!"
+    
+# EventsInfoAgentExecutor: Implements the A2A AgentExecutor interface
+class EventsInfoAgentExecutor(AgentExecutor):
+    """Handles A2A requests for the EventsInfoAgent."""
+
+    def __init__(self):
+        super().__init__()
+        self.agent = EventsInfoAgent()
+        logger.info("EventsInfoAgentExecutor initialized.")
+
+    async def execute(
+        self,
+        context: RequestContext,
+        event_queue: EventQueue,
+    ) -> None:
+        logger.info(f"EventsInfoAgentExecutor executing task: {context.task_id}")
+        if context.request_message:
+            logger.info(f"Request message content: {context.request_message.model_dump_json(indent=2)}")
+
+        query_text = None
+        if context.request_message and context.request_message.message and context.request_message.message.parts:
+            for part in context.request_message.message.parts:
+                if part.kind == 'text' and hasattr(part, 'text'):
+                    query_text = part.text
+                    logger.info(f"Extracted query from message: {query_text}")
+                    break
+
+        try:
+            event_result = await self.agent.get_current_events(query_text)
+            event_queue.enqueue_event(new_agent_text_message(event_result))
+            logger.info(f"EventsInfoAgentExecutor successfully sent event info: {event_result}")
+        except Exception as e:
+            error_message = f"Error in EventsInfoAgentExecutor: {str(e)}"
+            logger.error(error_message, exc_info=True)
+            event_queue.enqueue_event(new_agent_text_message(f"Sorry, an error occurred: {error_message}"))
+        finally:
+            event_queue.enqueue_event(None) # Signal completion
+
+    async def cancel(
+        self, context: RequestContext, event_queue: EventQueue
+    ) -> None:
+        logger.warning(f"EventsInfoAgentExecutor received cancel request for task: {context.task_id}, but cancel is not supported.")
+        event_queue.enqueue_event(new_agent_text_message("Cancel operation is not supported by this agent."))
+        event_queue.enqueue_event(None) # Signal completion
+
+logger.info("EventsInfoAgent and EventsInfoAgentExecutor classes defined.") 
