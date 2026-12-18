@@ -9,7 +9,7 @@ from typing import Optional
 import httpx
 # uvicorn is mainly for command-line.
 # We will instruct users to run servers in separate terminals.
-
+import uvicorn
 # A2A SDK imports 
 from a2a.client import A2ACardResolver, A2AClient
 from a2a.server.agent_execution import AgentExecutor, RequestContext
@@ -107,3 +107,7 @@ logger.info("EventsInfoAgent and EventsInfoAgentExecutor classes defined.")
 print("Events Agent server configuration is ready. ",
       "See comments above on how to create a separate Python script to run it using uvicorn. ",
       f"It should listen on port 9002 as per EVENTS_AGENT_BASE_URL ({EVENTS_AGENT_BASE_URL}).")
+
+if __name__ == '__main__':
+    logger.info(f"Starting Events Agent server on {EVENTS_AGENT_BASE_URL}")
+    uvicorn.run(events_agent_server_app, host='0.0.0.0', port=9002)
