@@ -1,5 +1,3 @@
-![](https://europe-west1-atp-views-tracker.cloudfunctions.net/working-analytics?notebook=tutorials--durable-rag-ingestion-inngest--readme)
-
 # 🔁 Durable RAG Ingestion with Inngest
 
 Build a document ingestion pipeline that **survives partial failures, re-runs and backfills**.
@@ -54,13 +52,3 @@ and then keeps its place when things go wrong:
 - A backfill runs at a throttled rate without starving live ingestion
 - You fix a parser bug and replay one step against one document
 
-**Total Tutorial Time**: ~45 minutes
-**Difficulty**: Intermediate (Python, basic RAG concepts, no prior Inngest knowledge assumed)
-
-## 🙏 Sponsor
-
-This tutorial was sponsored by **[Inngest](https://europe-west1-atp-views-tracker.cloudfunctions.net/working-analytics?notebook=tutorials--durable-rag-ingestion-inngest--readme&click=inngest-home&target=https%3A%2F%2Fwww.inngest.com%2F%3Futm_source%3Ddiamantai%26utm_medium%3Dgithub%26utm_campaign%3Ddurable-rag-ingestion&text=Inngest)**, the
-durable execution platform used throughout. The architecture, the tradeoffs and the section on when
-not to use it are the author's own. All code runs, so you can check every claim in it.
-
-[Inngest docs](https://europe-west1-atp-views-tracker.cloudfunctions.net/working-analytics?notebook=tutorials--durable-rag-ingestion-inngest--readme&click=inngest-docs&target=https%3A%2F%2Fwww.inngest.com%2Fdocs%3Futm_source%3Ddiamantai%26utm_medium%3Dgithub%26utm_campaign%3Ddurable-rag-ingestion&text=Inngest%20docs)
