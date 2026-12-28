@@ -24,7 +24,7 @@
 
 > **28 production-grade tutorials** covering stateful workflows, vector memory, web search APIs, Docker deployment, security guardrails, GPU scaling, multi-agent coordination, and more.
 
-## 💎 Tutorial Sponsors
+## 💎 Tutorial Friends
 
 <p align="center"><em>
 Companies that have contributed step-by-step tutorials to this repository.<br>
@@ -559,7 +559,6 @@ Special thanks to [Nir Diamant](https://github.com/NirDiamant) for creating and 
 
 This project builds upon the knowledge, practical examples, and engineering insights shared through his work. I genuinely appreciate his contribution to the AI engineering community and his commitment to making practical knowledge accessible to developers.
 
-**Original repository:** [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production)
 ---
 
 ## 🤝 Contributing
